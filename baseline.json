@@ -1,7 +1,7 @@
 {
   "version": 1,
   "upstream_repo": "MHSanaei/3x-ui",
-  "pinned_tag": "v3.11.0",
+  "pinned_tag": "v3.12.0",
   "ad_files": {
     "internal/web/service/panel/sponsor.go": "06b99b841e9ff5be926290f506edd5aaf4e77a4faf7d7d282c93c6aba463b914",
     "frontend/src/components/sponsor/SponsorSlot.tsx": "7cac62e0f7e0e5d067f5870aa22c1da2bb5a0f34a4bb551f17cd71e8629c110d",
