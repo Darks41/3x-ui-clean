@@ -12,14 +12,6 @@ on:
         description: "Rebuild even if a release for this upstream tag already exists"
         type: boolean
         default: false
-  schedule:
-    - cron: "0 0 * * 5"
-  push:
-    branches: [main]
-    paths:
-      - "scripts/**"
-      - "baseline.json"
-      - ".github/workflows/build.yml"
 
 concurrency:
   group: adfree-build

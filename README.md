@@ -75,13 +75,13 @@ bash <(curl -Ls https://raw.githubusercontent.com/Darks41/3x-ui-clean/main/updat
 - **一致** → 应用补丁并编译；
 - **有改动 / 官方已移除** → 跳过编译，在 Action 日志和 Step Summary 里写明原因，不发布任何产物。
 
-人工复核后更新 `baseline.json` 与 `scripts/patch.py`，即可恢复自动构建。
+人工复核后更新 `baseline.json` 与 `scripts/patch.py`，再手动触发构建即可。
 
-## 自动构建
+## 手动构建
 
-- 每周五 00:00 UTC 自动检查上游最新 release；
+- 本项目不设定时自动检查/更新，所有构建与发布均由人工触发；
 - 手动触发：Actions → `build-adfree` → Run workflow（可勾选 `force` 强制重建已存在的版本）；
-- 修改 `scripts/`、`baseline.json` 或 workflow 后自动触发。
+- 修改 `scripts/`、`baseline.json` 或 workflow 后不会自动构建，需手动运行 workflow。
 
 构建流程（仅 amd64）：拉取上游 tag → guard 校验 → 打补丁 → 构建前端 → Bootlin musl 静态编译 Go 二进制 → 按官方目录结构打包 → 上传 release（含 `.sha256`、`install.sh`、`update.sh`、`x-ui.sh`）。
 
